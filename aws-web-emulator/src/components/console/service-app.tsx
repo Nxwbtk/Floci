@@ -43,7 +43,7 @@ const statusTypes: [RegExp, StatusIndicatorProps.Type][] = [
 ]
 export function Status({ value }: { value?: unknown }) {
   if (value === undefined || value === null || value === "") return <>–</>
-  const text = String(value).replace(/[_-]+/g, " ").toLowerCase()
+  const text = String(value).replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").toLowerCase()
   const type = statusTypes.find(([re]) => re.test(text))?.[1] ?? "info"
   return <StatusIndicator type={type}>{text.charAt(0).toUpperCase() + text.slice(1)}</StatusIndicator>
 }

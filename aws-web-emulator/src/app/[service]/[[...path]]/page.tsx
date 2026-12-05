@@ -13,6 +13,7 @@ import { RtbFabricApp } from "@/components/rtbfabric/rtb-app"
 import { ArcApp } from "@/components/arc/arc-app"
 import { EbsApp } from "@/components/ebs/ebs-app"
 import { AutoScalingApp } from "@/components/autoscaling/asg-app"
+import { ApplicationAutoScalingApp } from "@/components/applicationautoscaling/aas-app"
 import { CloudTrailApp } from "@/components/cloudtrail/ct-app"
 import { CloudWatchApp } from "@/components/cloudwatch/cw-app"
 import { DynamoDbApp } from "@/components/dynamodb/ddb-app"
@@ -64,6 +65,7 @@ export default async function ServicePage({ params }: PageProps<"/[service]/[[..
   if (entry.id === "arc") return <Suspense fallback={null}><ArcApp path={path} /></Suspense>
   if (entry.id === "ebs") return <Suspense fallback={null}><EbsApp path={path} /></Suspense>
   if (entry.id === "autoscaling") return <Suspense fallback={null}><AutoScalingApp path={path} /></Suspense>
+  if (entry.id === "applicationautoscaling") return <Suspense fallback={null}><ApplicationAutoScalingApp path={path} /></Suspense>
   if (entry.id === "route53") return <Suspense fallback={null}><Route53App path={path} /></Suspense>
   if (entry.id === "cloudtrail") return <Suspense fallback={null}><CloudTrailApp path={path} /></Suspense>
   if (entry.id === "cloudwatch") return <Suspense fallback={null}><CloudWatchApp path={path} /></Suspense>
