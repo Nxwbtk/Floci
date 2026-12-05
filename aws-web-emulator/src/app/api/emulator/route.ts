@@ -544,6 +544,7 @@ async function runOperation(
     )
 
   const client = new sdk.Client({ ...config, region: apiRegion(modelId, config.region, operationName), ...sdk.options } as EmulatorConfig)
+  if (epochTimestampModels.has(modelId)) addTimestampFix(client)
   try {
     const sdkInput = { ...input }
     for (const field of operation.inputFields) {
@@ -567,6 +568,40 @@ async function runOperation(
   } finally {
     client.destroy?.()
   }
+}
+
+// Some emulator services answer restJson timestamps as epoch numbers, which the
+// JavaScript SDK refuses for those models. Rewrite them as RFC 3339 strings before
+// the SDK deserializes the response.
+const epochTimestampModels = new Set(["pcs"])
+function isoTimestamps(value: unknown, key = ""): unknown {
+  if (typeof value === "number" && /(At|Time|Date|Timestamp)$/.test(key)) return new Date(value < 1e12 ? value * 1000 : value).toISOString()
+  if (Array.isArray(value)) return value.map((item) => isoTimestamps(item))
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, isoTimestamps(v, k)]))
+  return value
+}
+function addTimestampFix(client: unknown) {
+  const stack = (client as { middlewareStack: { addRelativeTo: (mw: unknown, opts: unknown) => void } }).middlewareStack
+  stack.addRelativeTo(
+    (next: (args: unknown) => Promise<{ response: { body?: unknown; headers: Record<string, string> } }>) => async (args: unknown) => {
+      const result = await next(args)
+      const body = result.response.body as AsyncIterable<Uint8Array> | undefined
+      if (!body || typeof (body as { [Symbol.asyncIterator]?: unknown })[Symbol.asyncIterator] !== "function") return result
+      const chunks: Buffer[] = []
+      for await (const chunk of body) chunks.push(Buffer.from(chunk))
+      let text = Buffer.concat(chunks).toString("utf8")
+      try {
+        text = JSON.stringify(isoTimestamps(JSON.parse(text)))
+      } catch {
+        // Not JSON; pass it through unchanged.
+      }
+      const { Readable } = await import("node:stream")
+      result.response.body = Readable.from([Buffer.from(text)])
+      delete result.response.headers["content-length"]
+      return result
+    },
+    { relation: "after", toMiddleware: "deserializerMiddleware", name: "emulatorTimestampFix" },
+  )
 }
 
 function normalizeNestedSdkValues(value: unknown): void {

@@ -24,6 +24,7 @@ import { ElasticBeanstalkApp } from "@/components/elasticbeanstalk/eb-app"
 import { AmplifyApp } from "@/components/amplify/amp-app"
 import { LightsailApp } from "@/components/lightsail/ls-app"
 import { OutpostsApp } from "@/components/outposts/op-app"
+import { PcsApp } from "@/components/pcs/pcs-app"
 import { CloudTrailApp } from "@/components/cloudtrail/ct-app"
 import { CloudWatchApp } from "@/components/cloudwatch/cw-app"
 import { DynamoDbApp } from "@/components/dynamodb/ddb-app"
@@ -86,6 +87,7 @@ export default async function ServicePage({ params }: PageProps<"/[service]/[[..
   if (entry.id === "amplify") return <Suspense fallback={null}><AmplifyApp path={path} /></Suspense>
   if (entry.id === "lightsail") return <Suspense fallback={null}><LightsailApp path={path} /></Suspense>
   if (entry.id === "outposts") return <Suspense fallback={null}><OutpostsApp path={path} /></Suspense>
+  if (entry.id === "pcs") return <Suspense fallback={null}><PcsApp path={path} /></Suspense>
   if (entry.id === "route53") return <Suspense fallback={null}><Route53App path={path} /></Suspense>
   if (entry.id === "cloudtrail") return <Suspense fallback={null}><CloudTrailApp path={path} /></Suspense>
   if (entry.id === "cloudwatch") return <Suspense fallback={null}><CloudWatchApp path={path} /></Suspense>
