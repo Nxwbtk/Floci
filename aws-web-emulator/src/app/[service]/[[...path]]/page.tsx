@@ -29,6 +29,7 @@ import { EvsApp } from "@/components/evs/evs-app"
 import { LaunchWizardApp } from "@/components/launchwizard/lw-app"
 import { RdsApp } from "@/components/rds/rds-app"
 import { DsqlApp } from "@/components/dsql/dsql-app"
+import { OdbApp } from "@/components/odb/odb-app"
 import { CloudTrailApp } from "@/components/cloudtrail/ct-app"
 import { CloudWatchApp } from "@/components/cloudwatch/cw-app"
 import { DynamoDbApp } from "@/components/dynamodb/ddb-app"
@@ -96,6 +97,7 @@ export default async function ServicePage({ params }: PageProps<"/[service]/[[..
   if (entry.id === "launchwizard") return <Suspense fallback={null}><LaunchWizardApp path={path} /></Suspense>
   if (entry.id === "rds") return <Suspense fallback={null}><RdsApp path={path} /></Suspense>
   if (entry.id === "dsql") return <Suspense fallback={null}><DsqlApp path={path} /></Suspense>
+  if (entry.id === "odb") return <Suspense fallback={null}><OdbApp path={path} /></Suspense>
   if (entry.id === "route53") return <Suspense fallback={null}><Route53App path={path} /></Suspense>
   if (entry.id === "cloudtrail") return <Suspense fallback={null}><CloudTrailApp path={path} /></Suspense>
   if (entry.id === "cloudwatch") return <Suspense fallback={null}><CloudWatchApp path={path} /></Suspense>

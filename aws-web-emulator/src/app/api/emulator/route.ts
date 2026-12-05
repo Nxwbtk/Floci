@@ -652,7 +652,7 @@ async function runOperation(
 // Some emulator services answer restJson timestamps as epoch numbers, which the
 // JavaScript SDK refuses for those models. Rewrite them as RFC 3339 strings before
 // the SDK deserializes the response.
-const epochTimestampModels = new Set(["pcs"])
+const epochTimestampModels = new Set(["pcs", "odb"])
 function isoTimestamps(value: unknown, key = ""): unknown {
   if (typeof value === "number" && /(At|Time|Date|Timestamp)$/.test(key)) return new Date(value < 1e12 ? value * 1000 : value).toISOString()
   if (Array.isArray(value)) return value.map((item) => isoTimestamps(item))
