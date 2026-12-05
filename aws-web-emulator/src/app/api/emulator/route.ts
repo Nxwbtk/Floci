@@ -465,8 +465,12 @@ function queueUrl(
 // Services that place resources in EC2 subnets (such as ECS tasks with awsvpc networking)
 // run in the same Region so that they can find the VPCs, subnets, and security groups.
 const optInRefusingModels = new Set(["ec2", "ec2instanceconnect", "ecs"])
-function apiRegion(modelId: string, region: string) {
-  return optInRefusingModels.has(modelId) && region === "ap-southeast-7"
+// Lightsail isn't offered in every Region; use the nearest Region where it runs.
+const unavailableInRegion = new Set(["lightsail"])
+function apiRegion(modelId: string, region: string, operation = "") {
+  // Lightsail serves its domain and distribution APIs only from us-east-1.
+  if (modelId === "lightsail" && /Domain|Distribution/.test(operation)) return "us-east-1"
+  return (optInRefusingModels.has(modelId) || unavailableInRegion.has(modelId)) && region === "ap-southeast-7"
     ? (process.env.EMULATOR_EC2_REGION ?? "ap-southeast-1")
     : region
 }
@@ -539,7 +543,7 @@ async function runOperation(
       501,
     )
 
-  const client = new sdk.Client({ ...config, region: apiRegion(modelId, config.region), ...sdk.options } as EmulatorConfig)
+  const client = new sdk.Client({ ...config, region: apiRegion(modelId, config.region, operationName), ...sdk.options } as EmulatorConfig)
   try {
     const sdkInput = { ...input }
     for (const field of operation.inputFields) {
