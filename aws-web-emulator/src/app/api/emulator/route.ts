@@ -72,6 +72,45 @@ import * as Route53GlobalResolverSdk from "@aws-sdk/client-route53globalresolver
 import * as Route53ProfilesSdk from "@aws-sdk/client-route53profiles"
 import * as Route53ResolverSdk from "@aws-sdk/client-route53resolver"
 import * as RTBFabricSdk from "@aws-sdk/client-rtbfabric"
+import * as P4PiSdk from "@aws-sdk/client-pi"
+import * as P4RdsSdk from "@aws-sdk/client-rds"
+import * as P4RdsDataSdk from "@aws-sdk/client-rds-data"
+import * as P4DsqlSdk from "@aws-sdk/client-dsql"
+import * as P4OdbSdk from "@aws-sdk/client-odb"
+import * as P4DocdbSdk from "@aws-sdk/client-docdb"
+import * as P4DocdbElasticSdk from "@aws-sdk/client-docdb-elastic"
+import * as P4ElasticacheSdk from "@aws-sdk/client-elasticache"
+import * as P4MemorydbSdk from "@aws-sdk/client-memorydb"
+import * as P4NeptuneSdk from "@aws-sdk/client-neptune"
+import * as P4NeptunedataSdk from "@aws-sdk/client-neptunedata"
+import * as P4NeptuneGraphSdk from "@aws-sdk/client-neptune-graph"
+import * as P4KeyspacesSdk from "@aws-sdk/client-keyspaces"
+import * as P4KeyspacesstreamsSdk from "@aws-sdk/client-keyspacesstreams"
+import * as P4Simpledbv2Sdk from "@aws-sdk/client-simpledbv2"
+import * as P4TimestreamInfluxdbSdk from "@aws-sdk/client-timestream-influxdb"
+import * as P4TimestreamQuerySdk from "@aws-sdk/client-timestream-query"
+import * as P4TimestreamWriteSdk from "@aws-sdk/client-timestream-write"
+import * as P4GlacierSdk from "@aws-sdk/client-glacier"
+import * as P4EfsSdk from "@aws-sdk/client-efs"
+import * as P4FsxSdk from "@aws-sdk/client-fsx"
+import * as P4BackupSdk from "@aws-sdk/client-backup"
+import * as P4BackupGatewaySdk from "@aws-sdk/client-backup-gateway"
+import * as P4BackupsearchSdk from "@aws-sdk/client-backupsearch"
+import * as P4StorageGatewaySdk from "@aws-sdk/client-storage-gateway"
+import * as P4DatasyncSdk from "@aws-sdk/client-datasync"
+import * as P4TransferSdk from "@aws-sdk/client-transfer"
+import * as P4SnowballSdk from "@aws-sdk/client-snowball"
+import * as P4SnowDeviceManagementSdk from "@aws-sdk/client-snow-device-management"
+import * as P4DatabaseMigrationServiceSdk from "@aws-sdk/client-database-migration-service"
+import * as P4ApplicationDiscoveryServiceSdk from "@aws-sdk/client-application-discovery-service"
+import * as P4MgnSdk from "@aws-sdk/client-mgn"
+import * as P4MigrationHubSdk from "@aws-sdk/client-migration-hub"
+import * as P4MigrationhubConfigSdk from "@aws-sdk/client-migrationhub-config"
+import * as P4MigrationhuborchestratorSdk from "@aws-sdk/client-migrationhuborchestrator"
+import * as P4MigrationHubRefactorSpacesSdk from "@aws-sdk/client-migration-hub-refactor-spaces"
+import * as P4MigrationhubstrategySdk from "@aws-sdk/client-migrationhubstrategy"
+import * as P4DrsSdk from "@aws-sdk/client-drs"
+import * as P4M2Sdk from "@aws-sdk/client-m2"
 import * as DlmSdk from "@aws-sdk/client-dlm"
 import * as EbsSdk from "@aws-sdk/client-ebs"
 import * as RbinSdk from "@aws-sdk/client-rbin"
@@ -109,6 +148,7 @@ import * as VPCLatticeSdk from "@aws-sdk/client-vpc-lattice"
 import phase1OperationData from "@/data/phase-1-operations.json"
 import phase2OperationData from "@/data/phase-2-operations.json"
 import phase3OperationData from "@/data/phase-3-operations.json"
+import phase4OperationData from "@/data/phase-4-operations.json"
 import { marshall, unmarshall } from "@aws-sdk/util-dynamodb"
 import { z } from "zod"
 import {
@@ -290,6 +330,45 @@ const sdkModules: Record<string, SdkModule> = {
     Route53RecoveryReadinessSdk,
   ),
   rtbfabric: sdkModule(RTBFabricSdk.RTBFabricClient, RTBFabricSdk),
+  pi: sdkModule(P4PiSdk.PIClient, P4PiSdk),
+  rds: sdkModule(P4RdsSdk.RDSClient, P4RdsSdk),
+  rdsdata: sdkModule(P4RdsDataSdk.RDSDataClient, P4RdsDataSdk),
+  dsql: sdkModule(P4DsqlSdk.DSQLClient, P4DsqlSdk),
+  odb: sdkModule(P4OdbSdk.OdbClient, P4OdbSdk),
+  docdb: sdkModule(P4DocdbSdk.DocDBClient, P4DocdbSdk),
+  docdbelastic: sdkModule(P4DocdbElasticSdk.DocDBElasticClient, P4DocdbElasticSdk),
+  elasticache: sdkModule(P4ElasticacheSdk.ElastiCacheClient, P4ElasticacheSdk),
+  memorydb: sdkModule(P4MemorydbSdk.MemoryDBClient, P4MemorydbSdk),
+  neptune: sdkModule(P4NeptuneSdk.NeptuneClient, P4NeptuneSdk),
+  neptunedata: sdkModule(P4NeptunedataSdk.NeptunedataClient, P4NeptunedataSdk),
+  neptunegraph: sdkModule(P4NeptuneGraphSdk.NeptuneGraphClient, P4NeptuneGraphSdk),
+  keyspaces: sdkModule(P4KeyspacesSdk.KeyspacesClient, P4KeyspacesSdk),
+  keyspacesstreams: sdkModule(P4KeyspacesstreamsSdk.KeyspacesStreamsClient, P4KeyspacesstreamsSdk),
+  simpledbv2: sdkModule(P4Simpledbv2Sdk.SimpleDBv2Client, P4Simpledbv2Sdk),
+  timestreaminfluxdb: sdkModule(P4TimestreamInfluxdbSdk.TimestreamInfluxDBClient, P4TimestreamInfluxdbSdk),
+  timestreamquery: sdkModule(P4TimestreamQuerySdk.TimestreamQueryClient, P4TimestreamQuerySdk),
+  timestreamwrite: sdkModule(P4TimestreamWriteSdk.TimestreamWriteClient, P4TimestreamWriteSdk),
+  glacier: sdkModule(P4GlacierSdk.GlacierClient, P4GlacierSdk),
+  efs: sdkModule(P4EfsSdk.EFSClient, P4EfsSdk),
+  fsx: sdkModule(P4FsxSdk.FSxClient, P4FsxSdk),
+  backup: sdkModule(P4BackupSdk.BackupClient, P4BackupSdk),
+  backupgateway: sdkModule(P4BackupGatewaySdk.BackupGatewayClient, P4BackupGatewaySdk),
+  backupsearch: sdkModule(P4BackupsearchSdk.BackupSearchClient, P4BackupsearchSdk),
+  storagegateway: sdkModule(P4StorageGatewaySdk.StorageGatewayClient, P4StorageGatewaySdk),
+  datasync: sdkModule(P4DatasyncSdk.DataSyncClient, P4DatasyncSdk),
+  transfer: sdkModule(P4TransferSdk.TransferClient, P4TransferSdk),
+  snowball: sdkModule(P4SnowballSdk.SnowballClient, P4SnowballSdk),
+  snowdevicemanagement: sdkModule(P4SnowDeviceManagementSdk.SnowDeviceManagementClient, P4SnowDeviceManagementSdk),
+  databasemigrationservice: sdkModule(P4DatabaseMigrationServiceSdk.DatabaseMigrationServiceClient, P4DatabaseMigrationServiceSdk),
+  applicationdiscoveryservice: sdkModule(P4ApplicationDiscoveryServiceSdk.ApplicationDiscoveryServiceClient, P4ApplicationDiscoveryServiceSdk),
+  mgn: sdkModule(P4MgnSdk.MgnClient, P4MgnSdk),
+  migrationhub: sdkModule(P4MigrationHubSdk.MigrationHubClient, P4MigrationHubSdk),
+  migrationhubconfig: sdkModule(P4MigrationhubConfigSdk.MigrationHubConfigClient, P4MigrationhubConfigSdk),
+  migrationhuborchestrator: sdkModule(P4MigrationhuborchestratorSdk.MigrationHubOrchestratorClient, P4MigrationhuborchestratorSdk),
+  migrationhubrefactorspaces: sdkModule(P4MigrationHubRefactorSpacesSdk.MigrationHubRefactorSpacesClient, P4MigrationHubRefactorSpacesSdk),
+  migrationhubstrategy: sdkModule(P4MigrationhubstrategySdk.MigrationHubStrategyClient, P4MigrationhubstrategySdk),
+  drs: sdkModule(P4DrsSdk.DrsClient, P4DrsSdk),
+  m2: sdkModule(P4M2Sdk.M2Client, P4M2Sdk),
   dlm: sdkModule(DlmSdk.DLMClient, DlmSdk),
   ebs: sdkModule(EbsSdk.EBSClient, EbsSdk),
   rbin: sdkModule(RbinSdk.RbinClient, RbinSdk),
@@ -476,7 +555,7 @@ function apiRegion(modelId: string, region: string, operation = "") {
 }
 
 function findOperationModel(modelId: string) {
-  for (const inventory of [phase1OperationData, phase2OperationData, phase3OperationData]) {
+  for (const inventory of [phase1OperationData, phase2OperationData, phase3OperationData, phase4OperationData]) {
     for (const service of inventory.services) {
       const model = service.models.find(({ id }) => id === modelId)
       if (model) return model
