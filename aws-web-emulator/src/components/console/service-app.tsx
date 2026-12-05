@@ -183,12 +183,14 @@ export type ServiceApp = {
   dashboard?: () => ReactNode
   pages?: Record<string, (id?: string) => ReactNode>
   unavailable?: Record<string, string>
+  /** Picks the highlighted navigation link from the path parts. */
+  activeHref?: (parts: string[]) => string
 }
 
 export function ServiceLayout({ app, breadcrumbs, children, contentType, splitPanel }: { app: ServiceApp; breadcrumbs: Crumb[]; children: ReactNode; contentType?: "default" | "table" | "form" | "dashboard"; splitPanel?: ReactNode }) {
   const parts = usePathname().split("/").filter(Boolean)
   return (
-    <ConsoleLayout serviceName={app.name} serviceHref={app.home} nav={app.nav} activeHref={parts.length > 1 ? `/${parts[0]}/${parts[1]}` : `/${parts[0]}`} breadcrumbs={[{ text: app.name, href: app.home }, ...breadcrumbs]} contentType={contentType} splitPanel={splitPanel}>
+    <ConsoleLayout serviceName={app.name} serviceHref={app.home} nav={app.nav} activeHref={app.activeHref ? app.activeHref(parts) : parts.length > 1 ? `/${parts[0]}/${parts[1]}` : `/${parts[0]}`} breadcrumbs={[{ text: app.name, href: app.home }, ...breadcrumbs]} contentType={contentType} splitPanel={splitPanel}>
       {children}
     </ConsoleLayout>
   )
