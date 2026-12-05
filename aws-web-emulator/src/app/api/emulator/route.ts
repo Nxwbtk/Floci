@@ -464,7 +464,7 @@ function queueUrl(
 // console keeps showing the configured Region.
 // Services that place resources in EC2 subnets (such as ECS tasks with awsvpc networking)
 // run in the same Region so that they can find the VPCs, subnets, and security groups.
-const optInRefusingModels = new Set(["ec2", "ec2instanceconnect", "ecs"])
+const optInRefusingModels = new Set(["ec2", "ec2instanceconnect", "ecs", "evs"])
 // Lightsail isn't offered in every Region; use the nearest Region where it runs.
 const unavailableInRegion = new Set(["lightsail"])
 function apiRegion(modelId: string, region: string, operation = "") {
