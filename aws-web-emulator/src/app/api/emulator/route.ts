@@ -72,6 +72,29 @@ import * as Route53GlobalResolverSdk from "@aws-sdk/client-route53globalresolver
 import * as Route53ProfilesSdk from "@aws-sdk/client-route53profiles"
 import * as Route53ResolverSdk from "@aws-sdk/client-route53resolver"
 import * as RTBFabricSdk from "@aws-sdk/client-rtbfabric"
+import * as DlmSdk from "@aws-sdk/client-dlm"
+import * as EbsSdk from "@aws-sdk/client-ebs"
+import * as RbinSdk from "@aws-sdk/client-rbin"
+import * as AutoScalingSdk from "@aws-sdk/client-auto-scaling"
+import * as ApplicationAutoScalingSdk from "@aws-sdk/client-application-auto-scaling"
+import * as AutoScalingPlansSdk from "@aws-sdk/client-auto-scaling-plans"
+import * as ImagebuilderSdk from "@aws-sdk/client-imagebuilder"
+import * as EcrSdk from "@aws-sdk/client-ecr"
+import * as EcrPublicSdk from "@aws-sdk/client-ecr-public"
+import * as EcsSdk from "@aws-sdk/client-ecs"
+import * as EksSdk from "@aws-sdk/client-eks"
+import * as EksAuthSdk from "@aws-sdk/client-eks-auth"
+import * as ApprunnerSdk from "@aws-sdk/client-apprunner"
+import * as BatchSdk from "@aws-sdk/client-batch"
+import * as ElasticBeanstalkSdk from "@aws-sdk/client-elastic-beanstalk"
+import * as AmplifySdk from "@aws-sdk/client-amplify"
+import * as AmplifybackendSdk from "@aws-sdk/client-amplifybackend"
+import * as AmplifyuibuilderSdk from "@aws-sdk/client-amplifyuibuilder"
+import * as LightsailSdk from "@aws-sdk/client-lightsail"
+import * as OutpostsSdk from "@aws-sdk/client-outposts"
+import * as PcsSdk from "@aws-sdk/client-pcs"
+import * as EvsSdk from "@aws-sdk/client-evs"
+import * as LaunchWizardSdk from "@aws-sdk/client-launch-wizard"
 import * as RumSdk from "@aws-sdk/client-rum"
 import * as ServiceDiscoverySdk from "@aws-sdk/client-servicediscovery"
 import * as S3ControlSdk from "@aws-sdk/client-s3-control"
@@ -85,6 +108,7 @@ import * as SyntheticsSdk from "@aws-sdk/client-synthetics"
 import * as VPCLatticeSdk from "@aws-sdk/client-vpc-lattice"
 import phase1OperationData from "@/data/phase-1-operations.json"
 import phase2OperationData from "@/data/phase-2-operations.json"
+import phase3OperationData from "@/data/phase-3-operations.json"
 import { marshall, unmarshall } from "@aws-sdk/util-dynamodb"
 import { z } from "zod"
 import {
@@ -266,6 +290,29 @@ const sdkModules: Record<string, SdkModule> = {
     Route53RecoveryReadinessSdk,
   ),
   rtbfabric: sdkModule(RTBFabricSdk.RTBFabricClient, RTBFabricSdk),
+  dlm: sdkModule(DlmSdk.DLMClient, DlmSdk),
+  ebs: sdkModule(EbsSdk.EBSClient, EbsSdk),
+  rbin: sdkModule(RbinSdk.RbinClient, RbinSdk),
+  autoscaling: sdkModule(AutoScalingSdk.AutoScalingClient, AutoScalingSdk),
+  applicationautoscaling: sdkModule(ApplicationAutoScalingSdk.ApplicationAutoScalingClient, ApplicationAutoScalingSdk),
+  autoscalingplans: sdkModule(AutoScalingPlansSdk.AutoScalingPlansClient, AutoScalingPlansSdk),
+  imagebuilder: sdkModule(ImagebuilderSdk.ImagebuilderClient, ImagebuilderSdk),
+  ecr: sdkModule(EcrSdk.ECRClient, EcrSdk),
+  ecrpublic: sdkModule(EcrPublicSdk.ECRPUBLICClient, EcrPublicSdk),
+  ecs: sdkModule(EcsSdk.ECSClient, EcsSdk),
+  eks: sdkModule(EksSdk.EKSClient, EksSdk),
+  eksauth: sdkModule(EksAuthSdk.EKSAuthClient, EksAuthSdk),
+  apprunner: sdkModule(ApprunnerSdk.AppRunnerClient, ApprunnerSdk),
+  batch: sdkModule(BatchSdk.BatchClient, BatchSdk),
+  elasticbeanstalk: sdkModule(ElasticBeanstalkSdk.ElasticBeanstalkClient, ElasticBeanstalkSdk),
+  amplify: sdkModule(AmplifySdk.AmplifyClient, AmplifySdk),
+  amplifybackend: sdkModule(AmplifybackendSdk.AmplifyBackendClient, AmplifybackendSdk),
+  amplifyuibuilder: sdkModule(AmplifyuibuilderSdk.AmplifyUIBuilderClient, AmplifyuibuilderSdk),
+  lightsail: sdkModule(LightsailSdk.LightsailClient, LightsailSdk),
+  outposts: sdkModule(OutpostsSdk.OutpostsClient, OutpostsSdk),
+  pcs: sdkModule(PcsSdk.PCSClient, PcsSdk),
+  evs: sdkModule(EvsSdk.EvsClient, EvsSdk),
+  launchwizard: sdkModule(LaunchWizardSdk.LaunchWizardClient, LaunchWizardSdk),
   rum: sdkModule(RumSdk.RUMClient, RumSdk),
   s3: sdkModule(S3Sdk.S3Client, S3Sdk, {
     forcePathStyle: true,
@@ -423,7 +470,7 @@ function apiRegion(modelId: string, region: string) {
 }
 
 function findOperationModel(modelId: string) {
-  for (const inventory of [phase1OperationData, phase2OperationData]) {
+  for (const inventory of [phase1OperationData, phase2OperationData, phase3OperationData]) {
     for (const service of inventory.services) {
       const model = service.models.find(({ id }) => id === modelId)
       if (model) return model
@@ -460,7 +507,7 @@ async function runOperation(
   const model = findOperationModel(modelId)
   const operation = model?.operations.find(({ name }) => name === operationName)
   if (!operation)
-    throw new EmulatorError("That operation is not in the Phase 1 or Phase 2 API catalog.", 404)
+    throw new EmulatorError("That operation is not in the MyAWS API catalog.", 404)
   if (operation.status === "retired")
     throw new EmulatorError(
       `${modelId}.${operationName} is retired in the MyAWS console.`,

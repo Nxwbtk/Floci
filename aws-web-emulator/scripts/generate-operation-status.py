@@ -1,12 +1,12 @@
 """Write src/data/operation-status.json: {model: {operation: status}} for every
-operation that is not implemented in the Phase 1 and Phase 2 inventories.
+operation that is not implemented in the Phase 1, 2, and 3 inventories.
 Operations missing from a listed model are implemented."""
 import json
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 status = {}
-for name in ["phase-1-operations.json", "phase-2-operations.json"]:
+for name in ["phase-1-operations.json", "phase-2-operations.json", "phase-3-operations.json"]:
     data = json.loads((root / "src/data" / name).read_text())
     for service in data["services"]:
         for model in service["models"]:
