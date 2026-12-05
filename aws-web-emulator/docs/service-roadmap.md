@@ -68,7 +68,9 @@ DNS, load balancer, CDN, การเชื่อมต่อเครือข�
 
 ทั้ง 13 บริการมี resource workspace, API operation explorer และ coverage inventory แล้ว รายละเอียดหน้า ฟีเจอร์ที่ตรวจใน AWS Console การทดสอบ local emulator และ upstream gaps อยู่ใน [บันทึก Phase 2](phase-2-console.md). ข้อจำกัดหลักคือ emulator มี 248 stub operations กับ 2 Direct Connect operations ที่ไม่มี handler; AWS App Mesh สิ้นสุดการให้บริการตั้งแต่ 30 กันยายน 2026 และ AWS Console ที่ตรวจพบ notice ว่า resources เดิมเข้าถึงได้ถึง 30 มีนาคม 2027. สถานะนี้เป็นข้อจำกัด upstream/อายุบริการ ไม่ใช่การทำหน้าบริการ Phase 2 ขาด
 
-### Phase 3 Compute คอนเทนเนอร์ และโครงสร้างพื้นฐาน
+### Phase 3 Compute คอนเทนเนอร์ และโครงสร้างพื้นฐาน — เสร็จแล้ว
+
+ทั้ง 16 บริการมีหน้า console แบบ Cloudscape แล้ว รายละเอียดอยู่ใน [บันทึก Phase 3](phase-3-console.md)
 
 Volumes, images, capacity, task, cluster และการนำแอปขึ้นรัน
 

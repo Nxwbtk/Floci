@@ -83,7 +83,7 @@ Every Phase 2 service also has a Cloudscape console that follows the real AWS Co
 
 ## Development progress
 
-All 10 Phase 1 services have Cloudscape consoles that follow the real AWS Console. All 13 Phase 2 services have Cloudscape consoles as well. Phase 2 covers 1,047 operations across 23 API models: 797 are marked implemented, 248 are explicit stubs, and two have no handler. Source support does not mean every feature has passed a live request test. See [Phase 1 status](docs/phase-1-console.md), the separate [S3 verification record](docs/phase-1-s3.md), [Phase 2 status and limitations](docs/phase-2-console.md), and the [service roadmap](docs/service-roadmap.md).
+All 10 Phase 1 services have Cloudscape consoles that follow the real AWS Console. All 13 Phase 2 services and all 16 Phase 3 services have Cloudscape consoles as well. Phase 2 covers 1,047 operations across 23 API models: 797 are marked implemented, 248 are explicit stubs, and two have no handler. Source support does not mean every feature has passed a live request test. See [Phase 1 status](docs/phase-1-console.md), the separate [S3 verification record](docs/phase-1-s3.md), [Phase 2 status and limitations](docs/phase-2-console.md), [Phase 3 status](docs/phase-3-console.md), and the [service roadmap](docs/service-roadmap.md).
 
 ## Verify the frontend
 
