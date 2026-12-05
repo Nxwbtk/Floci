@@ -317,6 +317,7 @@ export function SubTable({
   remove,
   actions,
   enabled = true,
+  expand,
 }: {
   title: string
   description?: string
@@ -330,13 +331,18 @@ export function SubTable({
   remove?: { label?: string; run: (i: Item) => Promise<unknown> }
   actions?: { label: string; run: (i: Item) => Promise<unknown>; enabled?: (i: Item) => boolean }[]
   enabled?: boolean
+  /** Turns the listed items into full records, for list APIs that return only IDs. */
+  expand?: (rows: Item[]) => Promise<Item[]>
 }) {
   const client = useQueryClient()
   const available = isAvailable(model, operation)
   const q = useQuery({
     queryKey: ["emulator", "aws", model, operation, "sub", input],
     enabled: enabled && available,
-    queryFn: async () => items(await callAws<Item>(model, operation, input)),
+    queryFn: async () => {
+      const rows = items(await callAws<Item>(model, operation, input))
+      return expand ? (rows.length ? expand(rows) : []) : rows
+    },
   })
   const [selected, setSelected] = useState<Item[]>([])
   const [creating, setCreating] = useState(false)

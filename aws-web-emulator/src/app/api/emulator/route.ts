@@ -462,7 +462,9 @@ function queueUrl(
 // EC2 in this emulator revision refuses every opt-in Region with AuthFailure and has no
 // way to opt in, so EC2-family models run in a Region enabled by default while the
 // console keeps showing the configured Region.
-const optInRefusingModels = new Set(["ec2", "ec2instanceconnect"])
+// Services that place resources in EC2 subnets (such as ECS tasks with awsvpc networking)
+// run in the same Region so that they can find the VPCs, subnets, and security groups.
+const optInRefusingModels = new Set(["ec2", "ec2instanceconnect", "ecs"])
 function apiRegion(modelId: string, region: string) {
   return optInRefusingModels.has(modelId) && region === "ap-southeast-7"
     ? (process.env.EMULATOR_EC2_REGION ?? "ap-southeast-1")
