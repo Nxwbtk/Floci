@@ -292,8 +292,8 @@ export function ServiceRouter({ app, path }: { app: ServiceApp; path: string[] }
   const [section, id] = path
   const layout = (props: { children: ReactNode; splitPanel?: ReactNode; breadcrumbs: Crumb[] }) => <ServiceLayout app={app} {...props} />
   if (!section) return app.dashboard ? <>{app.dashboard()}</> : <UnavailablePage app={app} section="" title={app.name} />
-  const page = app.pages?.[section]
-  if (page) return <>{page(id ? decodeURIComponent(id) : undefined)}</>
+  const page = app.pages?.[section]?.(id ? decodeURIComponent(id) : undefined)
+  if (page !== undefined) return <>{page}</>
   const create = id === "create" ? app.creates?.[section] : undefined
   if (create) return <CreateFormPage key={section} app={app} section={section} spec={create} />
   const def = app.defs[section]
