@@ -15,6 +15,7 @@ import { EbsApp } from "@/components/ebs/ebs-app"
 import { AutoScalingApp } from "@/components/autoscaling/asg-app"
 import { ApplicationAutoScalingApp } from "@/components/applicationautoscaling/aas-app"
 import { ImageBuilderApp } from "@/components/imagebuilder/ib-app"
+import { EcrApp } from "@/components/ecr/ecr-app"
 import { CloudTrailApp } from "@/components/cloudtrail/ct-app"
 import { CloudWatchApp } from "@/components/cloudwatch/cw-app"
 import { DynamoDbApp } from "@/components/dynamodb/ddb-app"
@@ -68,6 +69,7 @@ export default async function ServicePage({ params }: PageProps<"/[service]/[[..
   if (entry.id === "autoscaling") return <Suspense fallback={null}><AutoScalingApp path={path} /></Suspense>
   if (entry.id === "applicationautoscaling") return <Suspense fallback={null}><ApplicationAutoScalingApp path={path} /></Suspense>
   if (entry.id === "imagebuilder") return <Suspense fallback={null}><ImageBuilderApp path={path} /></Suspense>
+  if (entry.id === "ecr") return <Suspense fallback={null}><EcrApp path={path} /></Suspense>
   if (entry.id === "route53") return <Suspense fallback={null}><Route53App path={path} /></Suspense>
   if (entry.id === "cloudtrail") return <Suspense fallback={null}><CloudTrailApp path={path} /></Suspense>
   if (entry.id === "cloudwatch") return <Suspense fallback={null}><CloudWatchApp path={path} /></Suspense>
