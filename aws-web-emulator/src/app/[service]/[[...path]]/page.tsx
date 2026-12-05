@@ -20,6 +20,7 @@ import { EcsApp } from "@/components/ecs/ecs-app"
 import { EksApp } from "@/components/eks/eks-app"
 import { AppRunnerApp } from "@/components/apprunner/ar-app"
 import { BatchApp } from "@/components/batch/batch-app"
+import { ElasticBeanstalkApp } from "@/components/elasticbeanstalk/eb-app"
 import { CloudTrailApp } from "@/components/cloudtrail/ct-app"
 import { CloudWatchApp } from "@/components/cloudwatch/cw-app"
 import { DynamoDbApp } from "@/components/dynamodb/ddb-app"
@@ -78,6 +79,7 @@ export default async function ServicePage({ params }: PageProps<"/[service]/[[..
   if (entry.id === "eks") return <Suspense fallback={null}><EksApp path={path} /></Suspense>
   if (entry.id === "apprunner") return <Suspense fallback={null}><AppRunnerApp path={path} /></Suspense>
   if (entry.id === "batch") return <Suspense fallback={null}><BatchApp path={path} /></Suspense>
+  if (entry.id === "elasticbeanstalk") return <Suspense fallback={null}><ElasticBeanstalkApp path={path} /></Suspense>
   if (entry.id === "route53") return <Suspense fallback={null}><Route53App path={path} /></Suspense>
   if (entry.id === "cloudtrail") return <Suspense fallback={null}><CloudTrailApp path={path} /></Suspense>
   if (entry.id === "cloudwatch") return <Suspense fallback={null}><CloudWatchApp path={path} /></Suspense>
